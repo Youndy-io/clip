@@ -1,0 +1,14 @@
+{
+  "name": "clip",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Clip — presse-papier partagé en ligne, par code à 4 chiffres",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

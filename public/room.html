@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F3EFE4">
+<meta name="format-detection" content="telephone=no">
+<title>clip.</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="thread">
+  <aside class="sidebar">
+    <div class="side-top"><span class="logo">clip<span class="dot">.</span></span><span class="side-badge">presse-papier</span></div>
+    <section class="sideblock">
+      <p class="side-lab">Votre code</p>
+      <div class="code-tiles" id="sideCode" aria-label="Code de la conversation"><span></span><span></span><span></span><span></span></div>
+      <button class="urlrow" id="copyUrlBtn" type="button" title="Copier le lien de cette conversation">
+        <span id="urlText">…</span>
+        <span class="copyic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V5.5A2.5 2.5 0 0 1 7.5 3H17"/></svg></span>
+      </button>
+    </section>
+    <section class="sideblock">
+      <p class="side-lab">Durée de vie</p>
+      <div class="chips" id="sideChips">
+        <button class="chip" type="button" data-ttl="600">10 min</button>
+        <button class="chip" type="button" data-ttl="3600">1 h</button>
+        <button class="chip" type="button" data-ttl="43200">12 h</button>
+        <button class="chip" type="button" data-ttl="86400">24 h</button>
+        <button class="chip" type="button" data-ttl="never">Sans</button>
+      </div>
+      <p class="life-line"><i></i><span id="lifeText">…</span></p>
+      <div class="life"><span id="lifeBar"></span></div>
+      <p class="side-note" id="sideNote"></p>
+    </section>
+    <div class="side-bottom">
+      <button class="new-btn" id="newCodeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Nouveau code</button>
+      <p class="side-foot">Sans compte · sans installation<br>clip.youndy.io</p>
+    </div>
+  </aside>
+
+  <main class="chat">
+    <header class="chat-head">
+      <div><p class="kicker">Conversation</p><h2 id="chatTitle">Code …</h2></div>
+      <span class="live js-live"><i></i><span class="live-label">En direct</span></span>
+    </header>
+
+    <div class="mobilehead">
+      <div class="mbar">
+        <span class="logo">clip<span class="dot">.</span></span>
+        <span class="mcode"><span class="mcode-lab">CODE</span><span id="mobileCode">…</span></span>
+        <span class="live js-live"><i></i><span class="live-label">En direct</span></span>
+      </div>
+      <div class="mchips" id="mobileChips">
+        <button class="chip" type="button" data-ttl="600">10 min</button>
+        <button class="chip" type="button" data-ttl="3600">1 h</button>
+        <button class="chip" type="button" data-ttl="43200">12 h</button>
+        <button class="chip" type="button" data-ttl="86400">24 h</button>
+        <button class="chip" type="button" data-ttl="never">Sans</button>
+      </div>
+    </div>
+
+    <section class="messages" id="messages" aria-live="polite">
+      <div class="loading">Ouverture de la conversation…</div>
+    </section>
+
+    <div class="composer-wrap">
+      <form class="composer" id="composer" autocomplete="off">
+        <div class="attach" id="pending" hidden>
+          <div class="file-ico" id="pendingIcon"></div>
+          <div><div class="fname" id="pendingName"></div><div class="fsub" id="pendingMeta"></div></div>
+          <button class="rm" id="pendingRemove" type="button" aria-label="Retirer la pièce jointe">×</button>
+        </div>
+        <textarea id="input" placeholder="Écrivez ou collez ici…" rows="1" aria-label="Votre message"></textarea>
+        <div class="composer-row">
+          <div class="tools">
+            <button type="button" class="tool" id="attachBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> Joindre</button>
+            <button type="button" class="tool" id="captureBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg> Coller une capture</button>
+          </div>
+          <button type="submit" class="send" id="sendBtn" disabled><span id="sendLabel">Envoyer</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5.5 11.5 6.5-6.5 6.5 6.5"/></svg></button>
+        </div>
+      </form>
+      <p class="composer-hint">Ctrl + V pour coller une capture d’écran · Entrée pour envoyer</p>
+      <input type="file" id="fileInput" hidden>
+    </div>
+  </main>
+</div>
+
+<template id="emptyTpl">
+  <div class="empty">
+    <div class="empty-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1.2"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h4"/></svg></div>
+    <h3>Ce code est libre.<br>Il est à vous.</h3>
+    <p>La conversation vient d’être créée. Collez un texte, une capture d’écran ou un fichier : il apparaît ici en direct, sur tous vos appareils.</p>
+    <div class="empty-steps">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg> Coller une capture</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> Joindre un fichier</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V5.5A2.5 2.5 0 0 1 7.5 3H17"/></svg> Copier · Coller</span>
+    </div>
+  </div>
+</template>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="overlay" id="expiredOverlay" hidden>
+  <div class="overlay-card">
+    <span class="gate-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span>
+    <p class="gate-kicker">Fin de la conversation</p>
+    <h2 class="gate-title">Conversation effacée</h2>
+    <p class="gate-sub">La durée de vie est arrivée à son terme. Les messages et les fichiers ont été supprimés.</p>
+    <a class="gate-cta" href="/">Retour à l’accueil</a>
+  </div>
+</div>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
