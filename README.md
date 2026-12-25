@@ -19,7 +19,7 @@ Presse-papier partagé en ligne, accessible par un code à 4 chiffres sur [clip.
 - Taille maximale par fichier : **50 Mo** (`MAX_FILE_MB`).
 - Stockage maximal par conversation : **500 Mo** (`MAX_ROOM_MB`).
 - Longueur maximale d’un message texte : **20 000 caractères**.
-- Pas plus de 500 messages affichés n’est pas imposé ; la limite pratique vient du stockage de 500 Mo pour les fichiers.
+- Pas de limite sur le nombre de messages texte ; la limite pratique vient du stockage de 500 Mo par conversation.
 - La durée de vie court à partir du dernier réglage de durée, pas à partir du dernier message. Choisir à nouveau une durée la relance.
 - Pas de suppression manuelle d’un message ni de compte utilisateur ; seul le code protège l’accès.
 
